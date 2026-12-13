@@ -1,0 +1,40 @@
+# SN1FF3R detector thresholds — example config for a multirotor.
+#
+# Every key is optional: anything you leave out keeps its built-in default
+# (the values shown here ARE the defaults). Copy this file, edit what your
+# airframe needs, and pass it with:  sn1ff3r run --config configs/myquad.yaml
+# Requires PyYAML:  pip install .[yaml]
+
+# ---- GPS spoofing ----
+max_plausible_speed_mps: 40.0   # hard cap on GPS/EKF position speed (m/s)
+gps_zscore_threshold: 4.0       # residual-vs-reported-velocity z-score to flag
+gps_ekf_divergence_m: 30.0      # max gap between raw GPS fix and EKF position (m)
+
+# ---- GPS jamming ----
+gps_jam_sats_drop: 6            # satellites below baseline that counts as jamming
+gps_jam_max_h_acc_m: 50.0       # horizontal-accuracy collapse threshold (m)
+
+# ---- Denial of service / flooding ----
+heartbeat_timeout_s: 3.0        # no vehicle HEARTBEAT for this long = link jam
+flood_zscore_threshold: 5.0     # message-rate z-score to flag a flood
+flood_rate_ratio: 3.0           # ...AND rate must be this many times the baseline
+
+# ---- Command injection ----
+authorized_source_ids: [255]    # MAVLink system IDs allowed to send commands
+max_seq_gap: 5                  # sequence-number jump that looks injected
+
+# ---- Telemetry tampering ----
+alt_tolerance_m: 15.0           # GLOBAL_POSITION_INT vs VFR_HUD altitude gap (m)
+baro_max_age_s: 2.0             # ignore VFR_HUD readings older than this
+
+# ---- Terrain check (P(same place) from sig_prob) ----
+terrain_warn_p_same: 0.8        # below this = weak-match warning
+terrain_alert_p_same: 0.2       # below this = high-confidence spoof alert
+
+# ---- Engine ----
+min_confidence: 0.0             # drop detections below this confidence
+alert_cooldown_s: 3.0           # repeat hits within this window become a count
+
+# ---- Forensic black box ----
+blackbox_pre_buffer: 200        # messages of context kept before an incident
+blackbox_post_window_s: 5.0     # quiet time after last alert before saving

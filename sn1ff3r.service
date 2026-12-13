@@ -1,0 +1,11 @@
+[Unit]
+Description=SN1FF3R IDS
+After=multi-user.target
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/.venv/bin/sn1ff3r gui --connect /dev/serial0 --baud 921600 --no-browser --no-attacks --alert-log @DIR@/ids_alerts.jsonl
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

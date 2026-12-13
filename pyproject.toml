@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sn1ff3r"
+version = "1.1.0"
+description = "SN1FF3R — passive MAVLink drone intrusion detection system (companion-computer build)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Team K@B00T4R_SC13NCE, NFSU Gandhinagar" }]
+keywords = ["drone", "uav", "mavlink", "ardupilot", "ids", "intrusion-detection", "security", "gps-spoofing"]
+dependencies = ["pymavlink", "pyserial"]
+
+[project.optional-dependencies]
+# Config files in YAML
+yaml = ["pyyaml"]
+# Terrain horizon-signature check (sig_prob / topo_sig / ref / citymap)
+terrain = ["numpy"]
+# Camera visual odometry for the terrain check (drone_nav)
+vision = ["numpy", "opencv-python"]
+# Everything
+all = ["pyyaml", "numpy", "opencv-python"]
+
+[project.scripts]
+sn1ff3r = "drone_ids.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/sn1ff3r"
+Issues = "https://github.com/your-org/sn1ff3r/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"drone_ids.gui" = ["static/*"]
