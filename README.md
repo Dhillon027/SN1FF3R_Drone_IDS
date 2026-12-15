@@ -7,7 +7,7 @@ controller, reads the vehicle's MAVLink telemetry **read-only**, and raises
 alerts when the data shows signs of attack — GPS spoofing, GPS jamming, link
 flooding / denial-of-service, command injection, telemetry forgery,
 firmware/parameter tampering, and even a *slow, self-consistent* GPS spoof that
-telemetry alone cannot catch.
+telemetry alone cannot catch. 
 
 > **Thesis:** a drone's own telemetry contains enough physics and cross-checks
 > to detect most attacks without extra sensors — and where telemetry can be
